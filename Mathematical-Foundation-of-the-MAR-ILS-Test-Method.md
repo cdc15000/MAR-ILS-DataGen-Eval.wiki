@@ -55,9 +55,9 @@ This framework directly answers the objections raised by the **National Committe
 * **Objective Evidence:** The CHO provides a numerical score for detectability, not a subjective opinion.
 * **Bias Mitigation:** The script’s dual-resampling (Hold-Out and Resubstitution) provides a documented measure of estimation bias, fulfilling the requirements of **ISO 5725**.
 
-### 3. Modality-Agnostic Validity
+### 3. Modality-Independent Validity
 
-By abstracting the input to "intensity values" in a 3D vector space, the framework is equally valid for **CT** and **MRI**. This allows **ASTM Committee F04.15** to host the standard as a general "Material Test Method" for any tomographic system, satisfying the jurisdictional requirements of the **FDA** and **Chair Terry Woods**.
+By abstracting the input to "intensity values" in a 3D vector space, the framework is equally valid for **CT** and **MRI**. This allows **ASTM Committee F04.15** to host the standard as a general "Material Test Method" for any tomographic system.
 
 ### 4. Direct Link to Regulatory Compliance
 

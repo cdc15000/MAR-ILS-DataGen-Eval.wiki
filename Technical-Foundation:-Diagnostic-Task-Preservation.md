@@ -45,7 +45,7 @@ $$\Delta AUC = AUC_{MAR} - AUC_{noMAR}$$
 # Rationale: Why this Framework?
 
 ### 1. Metrological Stability (Phase 1)
-To support an **ASTM ILS**, we prioritize repeatability over clinical realism. The analytic phantom and cylindrical geometry ensure a stationary signal-to-noise ratio across the volume, which is essential for stable CHO covariance estimation.
+To support an **ASTM ILS**, repeatability is prioritized over clinical realism. The analytic phantom and cylindrical geometry ensure a stationary signal-to-noise ratio across the volume, which is essential for stable CHO covariance estimation.
 
 ### 2. Defending "Untested" Status
 This standard directly addresses IEC National Committee feedback on the MAR Type Test. It provides **objective evidence** of conspicuous information recovery, removing the subjectivity inherent in physical artifact width measurements.

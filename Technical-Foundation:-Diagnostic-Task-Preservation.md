@@ -51,4 +51,4 @@ To support an **ASTM ILS**, repeatability is prioritized over clinical realism. 
 This standard directly addresses IEC National Committee feedback on the MAR Type Test. It provides **objective evidence** of conspicuous information recovery, removing the subjectivity inherent in physical artifact width measurements.
 
 ### 3. Bias and Trueness (ISO 5725)
-Our reference implementation includes automated **resubstitution and hold-out resampling** to quantify estimation bias, ensuring the results meet the highest standards of metrological trueness.
+The reference implementation includes automated **resubstitution and hold-out resampling** to quantify estimation bias, ensuring the results meet the highest standards of metrological trueness.

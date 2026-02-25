@@ -8,9 +8,9 @@ Our goal is to transition the measurement of MAR performance from subjective, "u
 ---
 
 ## 📚 Technical Documentation
-Explore the technical foundation and procedural requirements of the standard:
+Explore the background and requirements of the standard:
 
-* **[Theoretical Foundation](Mathematical-Foundation-of-the-MAR-ILS-Test-Method)**: Detailed derivation of the SKE/BKE detection task and CHO implementation.
+* **[Technical Foundation](Mathematical-Foundation-of-the-MAR-ILS-Test-Method)**: Detailed derivation of the SKE/BKE detection task and CHO implementation.
 * **[Phantom Design](Phantom-Design)**: Documentation of the canonical cylindrical geometry and SKE replacement intensity values.
 * **[Standard Operating Procedure (SOP)](Standard-Operating-Procedure)**: Guide for participating laboratories on checksum verification and replicate processing.
 

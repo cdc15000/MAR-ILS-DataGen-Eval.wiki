@@ -1,3 +1,5 @@
+## Diagnostic Task Preservation
+
 ## Overview
 
 This test method quantifies the change in **diagnostic task performance preservation** ($\Delta AUC$) using a model observer. Following the principles of **Medical Image Perception**, we recognize that image quality is defined by the preservation of conspicuity during a specific detection task.

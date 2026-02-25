@@ -37,4 +37,4 @@ The lesion signal is defined using a replacement voxel intensity strategy.
 
 ---
 
-*For further mathematical details on how these geometries influence observer performance, see the **[Mathematical Foundation](Mathematical-Foundation)** page.*
+*For further mathematical details on how these geometries influence observer performance, see the **[Technical Foundation](Technical-Foundation)** page.*

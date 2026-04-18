@@ -1,10 +1,11 @@
-### 📖 Navigation
+### Navigation
 * **[Project Home](Home)**
-* **[Technical Foundation](Technical-Foundation)** (ΔAUC Derivation)
-* **[Phantom Design](Phantom-Design)** (Cylindrical Geometry)
+* **[Technical Foundation](Technical-Foundation)** (2D CHO, ΔAUC)
+* **[Phantom Design](Phantom-Design)** (Fan-beam, single-slice disc)
 * **[Standard Operating Procedure](Standard-Operating-Procedure)**
 * **[Compliance Checklist](Compliance-Checklist)**
-* **[MAR ILS Results Submission Template](MAR-ILS-Results-Submission-Template)**
+* **[Submission Template](MAR-ILS-Results-Submission-Template)**
 ---
-**ASTM Work Item: WKXXXXX**
-**Version: 3.0.1**
+**ASTM Work Item:** WKXXXXX Rev 04
+**Version:** v7.0.0-dicom2026b
+**Baseline AUC_noMAR:** 0.8294

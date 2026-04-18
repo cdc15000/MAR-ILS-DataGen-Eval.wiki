@@ -1,40 +1,46 @@
-# Compliance Checklist
+# Compliance Checklist — v7.0.0-dicom2026b
 
-This checklist is provided to ensure that all test results submitted for the **MAR Interlaboratory Study (ILS)** are generated under identical, controlled conditions. All items must be verified before the final **Mean ΔAUC** is reported.
+This checklist must be completed before any ΔAUC result is reported under **ASTM WKXXXXX Rev 04**. All items must be verified.
 
 ---
 
 ## 1. Dataset Integrity
 
-- [ ] **Checksum Verification:** The SHA-256 hash of the local dataset matches the reference hash in the `checksums_sha256.txt` file.
-- [ ] **Unmodified Volumes:** No noise has been added, and no voxel values have been altered within the provided digital volumes.
-- [ ] **Canonical Configuration:** The dataset version matches the current **v3.0.1** release (Cylindrical Lesion geometry).
+- [ ] **Checksum verification:** SHA-256 of every file in the local dataset matches `checksums_sha256.txt`.
+- [ ] **Canonical version:** dataset matches **v7.0.0-dicom2026b** (fan-beam, 720 angles, 512 detectors, 40 LP + 40 LA).
+- [ ] **Unmodified sinograms:** no noise has been added; HDF5 `line_integrals` are bit-identical to the reference.
+- [ ] **DICOM 2026b CP-2575 present:** `(0018,9390)` Metal Artifact Reduction Sequence carries `(0018,9391)="NO"` on every reference `noMAR_recon/` slice.
 
 ---
 
-## 2. Image Processing Pipeline
+## 2. MAR Processing Pipeline
 
-- [ ] **Parameter Locking:** All reconstruction parameters (Kernel, FOV, Matrix Size) are identical between the MAR-enabled and MAR-disabled series.
-- [ ] **MAR-Only Delta:** The only difference between the two datasets is the activation of the system's MAR algorithm.
-- [ ] **Display Consistency:** DICOM Window/Level settings match the presets (**C=40, W=400** and **C=80, W=160**) for visual verification.
+- [ ] **Parameter locking:** reconstruction parameters (kernel, FOV, matrix, slice thickness) are identical between the MAR and noMAR series.
+- [ ] **MAR-only delta:** the sole difference between the two series is the MAR algorithm activation.
+- [ ] **CP-2575 on MAR output:** every submitted `mar_recon/` DICOM carries `(0018,9391)="YES"`.
+- [ ] **Slice 128 present:** at minimum, `slice_0129.dcm` exists for every realization in both LP and LA.
 
 ---
 
 ## 3. CHO Analysis Requirements
 
-- [ ] **ROI Alignment:** The 121×121×256 voxel Region of Interest is centered precisely at the coordinates specified in the `metadata.csv`.
-- [ ] **Channel Accuracy:** 10 Laguerre-Gauss channels are used with a width parameter matching the **5 mm** lesion diameter.
-- [ ] **Numerical Precision:** All CHO computations are performed using a minimum of **64-bit floating-point** arithmetic.
-- [ ] **Reference Validation:** The local CHO implementation produces a result within **±0.001 AUC** of the provided reference validation set.
+- [ ] **2D single-slice observer:** only `slice_0129.dcm` is evaluated; 3D integration is prohibited (§A1.5.3).
+- [ ] **ROI alignment:** 121×121 ROI centered at (x = 281, y = 256) per `mar_ils_core/constants.py`.
+- [ ] **Channel specification:** 10 Laguerre-Gauss channels with width parameter **a = 7.5 voxels**.
+- [ ] **Numerical precision:** all CHO computations performed in **64-bit floating point**.
+- [ ] **Internal noise σ = 15:** normative default; deviations must be justified and reported.
+- [ ] **Reference validation:** local CHO implementation produces `AUC_noMAR = 0.8294 ± 0.005` on the canonical dataset (self-test `ΔAUC = 0` within tolerance).
 
 ---
 
 ## 4. Reporting & Statistics
 
-- [ ] **Measurand Calculation:** ΔAUC is calculated as $AUC_{MAR} - AUC_{noMAR}$.
-- [ ] **Bias Reporting:** Estimation bias from the resubstitution/hold-out resampling is documented.
-- [ ] **System Documentation:** The report includes the MAR algorithm version and specific computational libraries (e.g., NumPy/SciPy versions) used.
+- [ ] **Measurand:** ΔAUC = AUC_MAR − AUC_noMAR.
+- [ ] **Resampling:** LOO hold-out + 1000-resample bootstrap CI reported for both AUC and paired ΔAUC.
+- [ ] **Bias disclosure:** 50/50 resubstitution/hold-out estimation bias documented.
+- [ ] **System documentation:** MAR algorithm version, Python and library versions, OS.
+- [ ] **Equivalence tolerance:** AUC differences ≤ ±0.005 are considered equivalent per §8.3 Rev 04.
 
 ---
 
-> ⚠️ **Results that do not satisfy all checklist items are considered non-compliant and cannot be included in the Precision and Bias statement for WKXXXXX.**
+> **Results that do not satisfy all checklist items are considered non-compliant and cannot be included in the precision-and-bias statement for WKXXXXX Rev 04.**

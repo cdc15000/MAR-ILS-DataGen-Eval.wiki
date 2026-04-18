@@ -1,27 +1,67 @@
-# MAR ILS Dataset Generator: Project Home
+# MAR ILS Dataset Generator — Project Home
 
-Welcome to the official repository for the **Metal Artifact Reduction (MAR) Interlaboratory Study (ILS)**. This project provides the reference implementation for generating the standardized digital datasets required for compliance with **ASTM Work Item WKXXXXX**.
+Welcome to the official wiki for the **Metal Artifact Reduction (MAR) Interlaboratory Study (ILS)** reference implementation, compliant with **ASTM WKXXXXX Revision 04**, **IEC 60601-2-44 Ed. 4 §203.6.7.102**, and **DICOM 2026b CP-2575**.
 
-## 🎯 Project Mission
-Our goal is to transition the measurement of MAR performance from subjective, "untested" visual metrics to an objective, deterministic **diagnostic task preservation** framework. By utilizing a **Channelized Hotelling Observer (CHO)**, we provide a reproducible index ($\Delta AUC$) that isolates the impact of algorithm performance on lesion detectability.
-
----
-
-## 📚 Technical Documentation
-Explore the background and requirements of the standard:
-
-* **[Technical Foundation](Technical-Foundation)**: Detailed derivation of the SKE/BKE detection task and CHO implementation.
-* **[Phantom Design](Phantom-Design)**: Documentation of the canonical cylindrical geometry and SKE replacement intensity values.
-* **[Standard Operating Procedure (SOP)](Standard-Operating-Procedure)**: Guide for participating laboratories on checksum verification and replicate processing.
+This project provides the reference implementation for generating and analyzing standardized synthetic CT datasets used to quantify the diagnostic-task impact of MAR algorithms via a Channelized Hotelling Observer (CHO).
 
 ---
 
-## ⚖️ Strategic Rationale
-Existing standards can lack precision and bias statements due to the high cost of clinical scanner time and physical phantom logistics. This digital framework removes such barriers by providing:
+## Current Normative Reference
 
-1. **Accessibility**: No physical shipping; laboratories only require a standard computational platform.
-2. **Determinism**: Replaces manual "artifact width" measurements with a 64-bit precision model observer.
-3. **Regulatory Readiness**: Explicitly designed to support normative reference in **IEC 60601-2-44 Ed. 4** and satisfy **ISO 5725** trueness requirements.
+| Attribute | Value |
+|---|---|
+| Standard of Truth | **v7.0.0-dicom2026b** (ballot candidate v7.1.0-dicom2026b) |
+| Geometry | **Fan-beam**, SID = 570 mm, SDD = 1040 mm |
+| Projections | 720 angles × 512 equi-angular detectors, full 360° |
+| Realizations | **40 LP + 40 LA** (screening: 20 + 20) |
+| Lesion | Circular disc, 5-voxel radius, **slice 128 only** |
+| CHO | **2D single-slice**, 121×121 ROI — 3D integration PROHIBITED (§A1.5.3) |
+| Lesion contrast | **12.0 HU** (sinogram-domain only, no post-FBP hard-set) |
+| AUC tolerance | ±0.005 |
 
 ---
-*For technical inquiries or Task Group participation, please open an **Issue** or contact the Technical Contact specified in the Work Item.*
+
+## Locked Metrology Baseline (2026-04-07)
+
+| Parameter | Value |
+|---|---|
+| `BASELINE_AUC_noMAR` | **0.8294**, CI [0.7612, 0.9025] |
+| Internal noise σ (normative default) | **15** |
+| Calibrated I₀ | 310,853 |
+| Background HU | 40.0 |
+| Metal HU | 3000.0 |
+| Noise σ (soft tissue) | 30 HU target |
+
+All 79 metrology guards in `tests/` pass green against these constants. The single source of truth lives in `mar_ils_core/constants.py`.
+
+---
+
+## Technical Documentation
+
+* **[Technical Foundation](Technical-Foundation)** — SKE/BKE detection task, 2D CHO implementation, Laguerre-Gauss channelization.
+* **[Phantom Design](Phantom-Design)** — Fan-beam geometry, elliptical body, centered iron rod, single-slice lesion disc.
+* **[Standard Operating Procedure](Standard-Operating-Procedure)** — Checksum verification, submission protocol.
+* **[Compliance Checklist](Compliance-Checklist)** — Pre-submission verification.
+* **[MAR ILS Results Submission Template](MAR-ILS-Results-Submission-Template)** — Reporting form for labs.
+
+---
+
+## Regulatory Framework (Layered Approach)
+
+| Layer | Document | Role |
+|---|---|---|
+| 1 | ASTM WKXXXXX Rev 04 | Measurement method — measures ΔAUC |
+| 2 | IEC 60601-2-44 Ed. 4 §203.6.7.102 | Requires reporting ΔAUC |
+| 3 | FDA guidance | Acceptance thresholds (non-degradation, superiority) |
+
+---
+
+## Strategic Rationale
+
+1. **Accessibility** — fully digital workflow; no physical phantom shipping.
+2. **Determinism** — 64-bit floating-point CHO replaces subjective artifact-width measurements.
+3. **Regulatory readiness** — fan-beam geometry matches real clinical scanners; DICOM 2026b CP-2575 metadata exposed for automated compliance tooling.
+
+---
+
+*For Task Group participation, open a GitHub **Issue** or contact the Technical Contact specified in the Work Item.*

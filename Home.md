@@ -51,7 +51,7 @@ All 79 metrology guards in `tests/` pass green against these constants. The sing
 | Layer | Document | Role |
 |---|---|---|
 | 1 | IEC 60601-2-44 Ed. 4 §203.6.7.101 | MAR method available (.1), user info (.2), DICOM recording (.3) |
-| 2 | ASTM FXXXX (formerly WKXXXXX Rev 04) — bound via proposed §203.6.7.101.1 compliance-statement amendment | TYPE TEST — measures ΔAUC |
+| 2 | ASTM FXXXX (formerly WKXXXXX Rev 04) — bound to §203.6.7.101.1 via two-phase IEC proposal (Phase 1 informative NOTE pre-Approval, Phase 2 binding Amendment post-ASTM-publication) | TYPE TEST — measures ΔAUC |
 | 3 | FDA guidance | Acceptance thresholds (non-degradation, superiority) |
 
 *See `docs_and_references/IEC_203_6_7_101_compliance_statement_proposal.md` in the main repo for the PRVC comment text.*

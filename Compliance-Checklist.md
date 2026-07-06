@@ -1,6 +1,6 @@
 # Compliance Checklist — v7.0.0-dicom2026b
 
-This checklist must be completed before any ΔAUC result is reported under **ASTM WKXXXXX Rev 04**. All items must be verified.
+This checklist must be completed before any ΔAUC result is reported under **ASTM WKXXXXX Rev 05**. All items must be verified.
 
 ---
 
@@ -24,7 +24,7 @@ This checklist must be completed before any ΔAUC result is reported under **AST
 
 ## 3. CHO Analysis Requirements
 
-- [ ] **2D single-slice observer:** only `slice_0129.dcm` is evaluated; 3D integration is prohibited (§A1.5.3).
+- [ ] **2D single-slice observer:** only `slice_0129.dcm` is evaluated; 3D integration shall not be performed (§A1.5.3).
 - [ ] **ROI alignment:** 121×121 ROI centered at (x = 281, y = 256) per `mar_ils_core/constants.py`.
 - [ ] **Channel specification:** 10 Laguerre-Gauss channels with width parameter **a = 7.5 voxels**.
 - [ ] **Numerical precision:** all CHO computations performed in **64-bit floating point**.
@@ -39,8 +39,8 @@ This checklist must be completed before any ΔAUC result is reported under **AST
 - [ ] **Resampling:** LOO hold-out + 1000-resample bootstrap CI reported for both AUC and paired ΔAUC.
 - [ ] **Bias disclosure:** 50/50 resubstitution/hold-out estimation bias documented.
 - [ ] **System documentation:** MAR algorithm version, Python and library versions, OS.
-- [ ] **Equivalence tolerance:** AUC differences ≤ ±0.005 are considered equivalent per §8.3 Rev 04.
+- [ ] **Equivalence tolerance:** AUC differences ≤ ±0.005 are considered equivalent per §8.4 Rev 05.
 
 ---
 
-> **Results that do not satisfy all checklist items are considered non-compliant and cannot be included in the precision-and-bias statement for WKXXXXX Rev 04.**
+> **Results that do not satisfy all checklist items are considered non-compliant and cannot be included in the precision-and-bias statement for WKXXXXX Rev 05.**

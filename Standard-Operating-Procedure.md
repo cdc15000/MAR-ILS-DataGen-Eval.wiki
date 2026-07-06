@@ -1,6 +1,6 @@
 # Standard Operating Procedure (SOP) — v7.0.0
 
-This procedure must be followed strictly for results to be compliant with **ASTM WKXXXXX Rev 04** and to support the precision-and-bias statement.
+This procedure must be followed strictly for results to be compliant with **ASTM WKXXXXX Rev 05** and to support the precision-and-bias statement.
 
 ## 1. Environment Setup
 
@@ -54,7 +54,7 @@ python run_cho_analysis_v7_0.py \
 
 The reference script:
 
-1. Loads **only** `slice_0129.dcm` from each realization (3D integration prohibited).
+1. Loads **only** `slice_0129.dcm` from each realization (3D integration shall not be performed).
 2. Projects each 121×121 ROI onto 10 Laguerre-Gauss channels.
 3. Fits the Hotelling template with Tikhonov regularization on LA covariance.
 4. Computes LOO hold-out AUC with 1000-resample bootstrap CI.

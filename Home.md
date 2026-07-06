@@ -1,6 +1,6 @@
 # MAR ILS Dataset Generator — Project Home
 
-Welcome to the official wiki for the **Metal Artifact Reduction (MAR) Interlaboratory Study (ILS)** reference implementation, compliant with **ASTM WKXXXXX Revision 04** (soon ASTM FXXXX), **IEC 60601-2-44 Ed. 4 §203.6.7.101**, and **DICOM 2026b CP-2575**.
+Welcome to the official wiki for the **Metal Artifact Reduction (MAR) Interlaboratory Study (ILS)** reference implementation, compliant with **ASTM WKXXXXX Revision 05** (soon ASTM FXXXX), **IEC 60601-2-44 Ed. 4 §203.6.7.101**, and **DICOM 2026b CP-2575**.
 
 This project provides the reference implementation for generating and analyzing standardized synthetic CT datasets used to quantify the diagnostic-task impact of MAR algorithms via a Channelized Hotelling Observer (CHO).
 
@@ -15,7 +15,7 @@ This project provides the reference implementation for generating and analyzing 
 | Projections | 720 angles × 512 equi-angular detectors, full 360° |
 | Realizations | **40 LP + 40 LA** (screening: 20 + 20) |
 | Lesion | Circular disc, 5-voxel radius, **slice 128 only** |
-| CHO | **2D single-slice**, 121×121 ROI — 3D integration PROHIBITED (§A1.5.3) |
+| CHO | **2D single-slice**, 121×121 ROI — 3D integration shall not be performed (§A1.5.3) |
 | Lesion contrast | **12.0 HU** (sinogram-domain only, no post-FBP hard-set) |
 | AUC tolerance | ±0.005 |
 
@@ -51,7 +51,7 @@ All 79 metrology guards in `tests/` pass green against these constants. The sing
 | Layer | Document | Role |
 |---|---|---|
 | 1 | IEC 60601-2-44 Ed. 4 §203.6.7.101 | MAR method available (.1), user info (.2), DICOM recording (.3) |
-| 2 | ASTM FXXXX (formerly WKXXXXX Rev 04) — bound to §203.6.7.101.1 via post-publication Corrigendum/Amendment, submitted after ASTM FXXXX publishes | TYPE TEST — measures ΔAUC |
+| 2 | ASTM FXXXX (formerly WKXXXXX Rev 05) — bound to §203.6.7.101.1 via post-publication Corrigendum/Amendment, submitted after ASTM FXXXX publishes | TYPE TEST — measures ΔAUC |
 | 3 | FDA guidance | Acceptance thresholds (non-degradation, superiority) |
 
 *See `docs_and_references/IEC_203_6_7_101_compliance_statement_proposal.md` in the main repo for the PRVC comment text.*

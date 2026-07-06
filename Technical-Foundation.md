@@ -15,7 +15,7 @@ Each realization is independent and reconstructed from a distinct noise seed.
 
 ## 2. Why 2D, Single-Slice
 
-v7.0.0 is strictly a **2D, single-slice** observer: only `slice_0129.dcm` (LESION_SLICE_INDEX = 128, 1-indexed) is evaluated from each realization. **3D integration is prohibited (§A1.5.3)** because:
+v7.0.0 is strictly a **2D, single-slice** observer: only `slice_0129.dcm` (LESION_SLICE_INDEX = 128, 1-indexed) is evaluated from each realization. **3D integration shall not be performed (§A1.5.3)** because:
 
 * The lesion is a circular disc confined to slice 128, so the SKE signal is zero on every other slice — integrating them adds noise without signal.
 * Per-slice covariance estimation with N = 40 realizations is more stable than volumetric covariance across 256 × N samples.

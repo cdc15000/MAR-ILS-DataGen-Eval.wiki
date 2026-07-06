@@ -81,7 +81,7 @@ Every DICOM slice written by the reference generator and by any lab-submitted MA
 
 * `(0018,9390)` Metal Artifact Reduction Sequence (SQ, 1 item) → `(0018,9391)` Metal Artifact Reduction Applied (CS) = `"YES"` or `"NO"`.
 
-Reference generator: written via `mar_ils_core/dicom_utils.py::add_mar_macro()`. Legacy datasets can be retrofitted with `patch_2026b_metadata.py` (idempotent, regenerates checksums).
+Reference generator: written automatically via `mar_ils_core/dicom_utils.py::add_mar_macro()` — no manual patching required.
 
 ---
 

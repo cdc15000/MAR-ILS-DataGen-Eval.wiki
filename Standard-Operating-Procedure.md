@@ -39,7 +39,7 @@ Process the HDF5 sinograms (`sinograms/LP/*.h5`, `sinograms/LA/*.h5`) using the 
       LA/  realization_001/slice_0129.dcm ... realization_040/slice_0129.dcm
   ```
 * **Minimum deliverable:** `slice_0129.dcm` from each realization. Full volumes are optional but encouraged.
-* **CP-2575:** every MAR-reconstructed DICOM must carry `(0018,9391) = "YES"`. Use `patch_2026b_metadata.py` if your reconstructor does not write the tag natively.
+* **CP-2575:** every MAR-reconstructed DICOM must carry `(0018,9391) = "YES"`. If your reconstructor does not write the tag natively, inject it before submission (see `mar_ils_core/dicom_utils.py::add_mar_macro()`).
 
 ## 4. CHO Analysis
 

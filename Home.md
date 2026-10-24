@@ -40,8 +40,7 @@ The test suite in `tests/` checks the reference implementation against these con
 
 * **[Technical Foundation](Technical-Foundation):** SKE/BKE detection task, 2D CHO implementation, Laguerre-Gauss channelization, and why the method uses a task-based metric.
 * **[Phantom Design](Phantom-Design):** fan-beam geometry, elliptical body, centered iron rod, single-slice lesion disc.
-
-> **ILS participants:** Laboratories taking part in the ASTM WKXXXXX interlaboratory study receive the procedure, the coded dataset and the return form from the study coordinator.
+* **[README](https://github.com/cdc15000/MAR-ILS-Dataset-Generator#readme):** setup, dataset generation, the reference LI-MAR and CHO scoring commands.
 
 ---
 

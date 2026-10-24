@@ -42,9 +42,8 @@ The test suite in `tests/` checks the reference implementation against these con
 * **[Phantom Design](Phantom-Design):** fan-beam geometry, elliptical body, centered iron rod, single-slice lesion disc.
 * **[Standard Operating Procedure](Standard-Operating-Procedure):** setup, dataset verification, MAR processing, the reference LI-MAR control and CHO scoring.
 * **[Compliance Checklist](Compliance-Checklist):** checks before a ΔAUC result is reported.
-* **[MAR ILS Results Submission Template](MAR-ILS-Results-Submission-Template):** reporting form for general use.
 
-> **ILS participants:** The SOP, checklist and template describe general use of the method. Laboratories taking part in the ASTM WKXXXXX interlaboratory study follow the ILS protocol and the instructions issued by the study coordinator instead. The ILS dataset is distributed under coded identifiers, and results are submitted to the coordinator under an ASTM laboratory code, not posted publicly.
+> **ILS participants:** The SOP and checklist give the technical procedure every laboratory follows. In the ASTM WKXXXXX interlaboratory study, the ILS protocol governs how the dataset is distributed, the coded realization identifiers and how results are submitted. The coordinator sends the return form with the dataset.
 
 ---
 

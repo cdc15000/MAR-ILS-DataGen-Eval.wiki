@@ -2,7 +2,7 @@
 
 This checklist must be completed before any ΔAUC result is reported under **ASTM WKXXXXX Rev 05**. All items must be verified.
 
-> **ILS participants:** This page describes general use of the method. Laboratories taking part in the ASTM WKXXXXX interlaboratory study follow the ILS protocol and the instructions issued by the study coordinator instead. The ILS dataset is distributed under coded identifiers, and results are submitted to the coordinator under an ASTM laboratory code, not posted publicly.
+> **ILS participants:** This page gives the technical procedure for running the test method. In the ASTM WKXXXXX interlaboratory study, the ILS protocol governs how the dataset is distributed, the coded realization identifiers that replace the `LP` and `LA` folders shown here, and how results are submitted. Where the two differ, follow the protocol and the coordinator's instructions.
 
 ---
 

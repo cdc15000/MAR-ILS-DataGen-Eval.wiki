@@ -2,7 +2,7 @@
 
 This procedure must be followed for results to be compliant with **ASTM WKXXXXX Rev 05**.
 
-> **ILS participants:** This page describes general use of the method. Laboratories taking part in the ASTM WKXXXXX interlaboratory study follow the ILS protocol and the instructions issued by the study coordinator instead. The ILS dataset is distributed under coded identifiers, and results are submitted to the coordinator under an ASTM laboratory code, not posted publicly.
+> **ILS participants:** This page gives the technical procedure for running the test method. In the ASTM WKXXXXX interlaboratory study, the ILS protocol governs how the dataset is distributed, the coded realization identifiers that replace the `LP` and `LA` folders shown here, and how results are submitted. Where the two differ, follow the protocol and the coordinator's instructions.
 
 ## 1. Environment Setup
 
@@ -89,7 +89,7 @@ Your implementation's AUC_noMAR must match **0.8294 ± 0.005** on the canonical 
 
 ## 7. Reporting
 
-Outside the ILS, complete the **[Submission Template](MAR-ILS-Results-Submission-Template)** and, if you choose to share the result, open a GitHub Issue on the main repository. Include:
+ILS laboratories report on the return form that the coordinator sends with the dataset, following the submission steps in the ILS protocol. ILS results are not posted publicly. Each report includes:
 
 * `cho_results.json`
 * Environment provenance (OS, Python, library versions)

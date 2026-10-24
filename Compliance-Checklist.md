@@ -1,6 +1,8 @@
-# Compliance Checklist — v7.0.0-dicom2026b
+# Compliance Checklist: v7.0.0-dicom2026b
 
 This checklist must be completed before any ΔAUC result is reported under **ASTM WKXXXXX Rev 05**. All items must be verified.
+
+> **ILS participants:** This page describes general use of the method. Laboratories taking part in the ASTM WKXXXXX interlaboratory study follow the ILS protocol and the instructions issued by the study coordinator instead. The ILS dataset is distributed under coded identifiers, and results are submitted to the coordinator under an ASTM laboratory code, not posted publicly.
 
 ---
 
@@ -15,9 +17,10 @@ This checklist must be completed before any ΔAUC result is reported under **AST
 
 ## 2. MAR Processing Pipeline
 
-- [ ] **Parameter locking:** reconstruction parameters (kernel, FOV, matrix, slice thickness) are identical between the MAR and noMAR series.
+- [ ] **Identical parameters:** reconstruction parameters (kernel, FOV, matrix, slice thickness) are identical between the MAR and noMAR series.
 - [ ] **MAR-only delta:** the sole difference between the two series is the MAR algorithm activation.
 - [ ] **CP-2575 on MAR output:** every submitted `mar_recon/` DICOM carries `(0018,9391)="YES"`.
+- [ ] **Reference LI-MAR control:** the reference LI-MAR has been run and scored in the same environment and reproduces ΔAUC = −0.230.
 - [ ] **Slice 128 present:** at minimum, `slice_0129.dcm` exists for every realization in both LP and LA.
 
 ---
@@ -43,4 +46,4 @@ This checklist must be completed before any ΔAUC result is reported under **AST
 
 ---
 
-> **Results that do not satisfy all checklist items are considered non-compliant and cannot be included in the precision-and-bias statement for WKXXXXX Rev 05.**
+> **Results that do not satisfy all checklist items are considered non-compliant with WKXXXXX Rev 05.**

@@ -1,4 +1,4 @@
-# Phantom Design — Canonical Test Configuration (v7.0.0 Fan-Beam)
+# Phantom Design: Canonical Test Configuration (v7.0.0 Fan-Beam)
 
 The MAR-ILS Dataset Generator produces a standardized synthetic CT "test unit" designed to isolate MAR-algorithm performance under controlled conditions. All geometry is fixed so that interlaboratory variability reflects only the algorithm under test.
 
@@ -81,7 +81,7 @@ Every DICOM slice written by the reference generator and by any lab-submitted MA
 
 * `(0018,9390)` Metal Artifact Reduction Sequence (SQ, 1 item) → `(0018,9391)` Metal Artifact Reduction Applied (CS) = `"YES"` or `"NO"`.
 
-Reference generator: written automatically via `mar_ils_core/dicom_utils.py::add_mar_macro()` — no manual patching required.
+Reference generator: written automatically via `mar_ils_core/dicom_utils.py::add_mar_macro()`; no manual patching is required.
 
 ---
 

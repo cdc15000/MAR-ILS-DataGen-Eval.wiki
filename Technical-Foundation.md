@@ -8,8 +8,8 @@ This test method quantifies the change in **diagnostic-task preservation** (ΔAU
 
 The test is a **Signal-Known-Exactly (SKE)** / **Background-Known-Exactly (BKE)** binary detection task.
 
-* **Null hypothesis (H₀):** lesion absent — background + noise + metal artifacts.
-* **Alternative hypothesis (H₁):** lesion present — signal + background + noise + metal artifacts.
+* **Null hypothesis (H₀):** lesion absent: background + noise + metal artifacts.
+* **Alternative hypothesis (H₁):** lesion present: signal + background + noise + metal artifacts.
 
 Each realization is independent and reconstructed from a distinct noise seed.
 
@@ -17,13 +17,13 @@ Each realization is independent and reconstructed from a distinct noise seed.
 
 v7.0.0 is strictly a **2D, single-slice** observer: only `slice_0129.dcm` (LESION_SLICE_INDEX = 128, 1-indexed) is evaluated from each realization. **3D integration shall not be performed (§A1.5.3)** because:
 
-* The lesion is a circular disc confined to slice 128, so the SKE signal is zero on every other slice — integrating them adds noise without signal.
+* The lesion is a circular disc confined to slice 128, so the SKE signal is zero on every other slice, and integrating them adds noise without signal.
 * Per-slice covariance estimation with N = 40 realizations is more stable than volumetric covariance across 256 × N samples.
 * Single-slice 2D matches the dimensionality of the Laguerre-Gauss channel templates, eliminating partial-volume bias.
 
 ## 3. Channelization (Dimensionality Reduction)
 
-A raw 121 × 121 ROI contains 14,641 pixels — too large for stable covariance estimation at N = 40. The ROI is projected onto **M = 10 Laguerre-Gauss (LG) channels**.
+A raw 121 × 121 ROI contains 14,641 pixels, too many for stable covariance estimation at N = 40. The ROI is projected onto **M = 10 Laguerre-Gauss (LG) channels**.
 
 The j-th channel output vⱼ is the inner product of the image vector g with the channel template uⱼ:
 

@@ -47,7 +47,7 @@ AUC is estimated from the decision statistics of the H₀ and H₁ sets using th
 
 $$\Delta AUC = AUC_{MAR} - AUC_{noMAR}$$
 
-### Locked Baseline (2026-04-07)
+### Reference Baseline (2026-04-07)
 
 * `BASELINE_AUC_noMAR = 0.8294`, 95% CI [0.7612, 0.9025] at N = 40, internal noise σ = 15.
 * AUC equivalence tolerance: **±0.005**.
@@ -61,6 +61,21 @@ To support an ASTM ILS, repeatability is prioritized over clinical realism. A fa
 
 ### Defending "Untested" Status
 This standard addresses IEC National Committee feedback on the MAR Type Test. The CHO provides objective evidence of conspicuity recovery, replacing the subjectivity of artifact-width measurements.
+
+### Why a Task-Based Metric Rather Than Fundamental Image-Quality Metrics
+A natural question is why the method measures a model-observer ΔAUC instead of starting with simpler image-quality metrics such as HU accuracy, image noise or spatial resolution. The method follows Vaishnav et al. (2020), which reviews these alternatives (§1.B, pp. 3346–3347) and finds each one insufficient as evidence of MAR performance:
+
+* **Rating scales.** Human ratings of overall image quality or streak severity are hard to standardize or reproduce, and image quality "may not correspond directly to the suitability of an image for a given clinical task." A MAR algorithm "might reduce streaks far from an implant, yielding an image perceived as being high quality, but might reduce the detectability of lesions near a metal–tissue interface." The paper states that FDA believes rating-scale methods are "unlikely to be sufficient evidence to validate specific, and particularly quantitative, claims of artifact reduction."
+* **Fidelity metrics.** Pixel-by-pixel comparison of HU values against a metal-free reference is standardizable and reproducible. However, image fidelity "lacks a straightforward relationship to image quality for a specific task," is insensitive to tradeoffs between noise and resolution, and does not involve the clinical task the reader performs.
+* **Artifact severity and noise metrics.** The HU value of the brightest streak, counts of pixels above a threshold, and artifact indices based on local standard deviation estimate artifact severity, but "do not provide a definitive metric of image quality for a given task." For example, smoothing reduces the standard deviation of an image but "can also blur the edges of a lesion."
+
+These failure modes are specific to MAR. Interpolation-based MAR, such as the reference LI-MAR, can make an image look cleaner while removing information near the metal. A noise or HU metric would score that as an improvement. ΔAUC measures what matters clinically, the effect on lesion detection, and it can be negative when MAR degrades the task. The reference LI-MAR shows this directly: ΔAUC = −0.230, 95% CI [−0.2969, −0.1475] ([`algorithms/v7/`](https://github.com/cdc15000/MAR-ILS-Dataset-Generator/tree/main/algorithms/v7)).
+
+The method does not report HU accuracy, noise or resolution, even informatively. Instead, it extends the task-based measurement across signal amplitude and dose, as Vaishnav et al. recommend. Adding fidelity or noise metrics would invite performance claims based on them, which is the practice the paper identifies as insufficient.
+
+Fundamental image-quality metrics for CT are already covered by IEC 61223-3-5. The MAR test method adds what those metrics cannot provide; it does not duplicate them.
+
+*Reference:* Vaishnav, J.Y., Ghammraoui, B., Leifer, M., Zeng, R., Jiang, L., and Myers, K.J. "CT metal artifact reduction algorithms: Toward a framework for objective performance assessment." *Medical Physics* 47(8):3344–3355 (2020). [DOI](https://doi.org/10.1002/mp.14231)
 
 ### Bias and Trueness (ISO 5725)
 The reference implementation includes LOO hold-out AUC, Wilcoxon signed-rank diagnostics, 50/50 estimation bias, noise sensitivity sweep, and sigmoid AUC fit. The combination satisfies ISO 5725 trueness requirements.

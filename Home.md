@@ -21,7 +21,7 @@ This project provides the reference implementation for generating and analyzing 
 
 ---
 
-## Locked Metrology Baseline (2026-04-07)
+## Reference Metrology Baseline (2026-04-07)
 
 | Parameter | Value |
 |---|---|

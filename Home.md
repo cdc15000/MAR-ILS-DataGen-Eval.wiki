@@ -40,10 +40,8 @@ The test suite in `tests/` checks the reference implementation against these con
 
 * **[Technical Foundation](Technical-Foundation):** SKE/BKE detection task, 2D CHO implementation, Laguerre-Gauss channelization, and why the method uses a task-based metric.
 * **[Phantom Design](Phantom-Design):** fan-beam geometry, elliptical body, centered iron rod, single-slice lesion disc.
-* **[Standard Operating Procedure](Standard-Operating-Procedure):** setup, dataset verification, MAR processing, the reference LI-MAR control and CHO scoring.
-* **[Compliance Checklist](Compliance-Checklist):** checks before a ΔAUC result is reported.
 
-> **ILS participants:** The SOP and checklist give the technical procedure every laboratory follows. In the ASTM WKXXXXX interlaboratory study, the ILS protocol governs how the dataset is distributed, the coded realization identifiers and how results are submitted. The coordinator sends the return form with the dataset.
+> **ILS participants:** Laboratories taking part in the ASTM WKXXXXX interlaboratory study receive the procedure, the coded dataset and the return form from the study coordinator.
 
 ---
 

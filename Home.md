@@ -10,7 +10,7 @@ This project provides the reference implementation for generating and analyzing 
 
 | Attribute | Value |
 |---|---|
-| Reference version | **v7.0.0-dicom2026b** |
+| Reference version | **v7.0.0** |
 | Geometry | **Fan-beam**, SID = 570 mm, SDD = 1040 mm |
 | Projections | 720 angles × 512 equi-angular detectors, full 360° |
 | Realizations | **40 LP + 40 LA** (screening: 20 + 20) |

@@ -1,8 +1,7 @@
 ### Navigation
 * **[Project Home](Home)**
-* **[Technical Foundation](Technical-Foundation)** (2D CHO, ΔAUC)
-* **[Phantom Design](Phantom-Design)** (Fan-beam, single-slice disc)
+* **[Technical Foundation](Technical-Foundation)** (CHO, ΔAUC∞, validation)
+* **[Phantom Design](Phantom-Design)** (Vaishnav head phantom)
 ---
-**ASTM Work Item:** WKXXXXX Rev 05
-**Version:** v7.0.0
-**Baseline AUC_noMAR:** 0.8294
+**ASTM Work Item:** WKXXXXX Rev 06 (draft)
+**Version:** v9.0.0 (in development)

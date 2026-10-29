@@ -1,46 +1,45 @@
 # MAR ILS Dataset Generator: Project Home
 
-Welcome to the official wiki for the **Metal Artifact Reduction (MAR) Interlaboratory Study (ILS)** reference implementation, compliant with **ASTM WKXXXXX Revision 05** (soon ASTM FXXXX), **IEC 60601-2-44 Ed. 4 §203.6.7.101**, and **DICOM 2026b CP-2575**.
-
-This project provides the reference implementation for generating and analyzing standardized synthetic CT datasets used to quantify the diagnostic-task impact of MAR algorithms via a Channelized Hotelling Observer (CHO).
+This wiki documents the reference implementation behind a proposed ASTM test method for **Metal Artifact Reduction (MAR)** in CT (**ASTM WKXXXXX, Rev 06 draft**, to become ASTM FXXXX), and the interlaboratory study (ILS) planned under ASTM E691. The method measures how a MAR algorithm changes the detectability of a low-contrast lesion near metal, using a channelized Hotelling observer (CHO). It relates to **IEC 60601-2-44 Ed. 4 §203.6.7.101** and records MAR status with **DICOM CP-2575**.
 
 ---
 
-## Current Normative Reference
+## Current Design (v9, October 2026)
 
 | Attribute | Value |
 |---|---|
-| Reference version | **v7.0.0** |
-| Geometry | **Fan-beam**, SID = 570 mm, SDD = 1040 mm |
-| Projections | 720 angles × 512 equi-angular detectors, full 360° |
-| Realizations | **40 LP + 40 LA** (screening: 20 + 20) |
-| Lesion | Circular disc, 5-voxel radius, **slice 128 only** |
-| CHO | **2D single-slice**, 121×121 ROI; 3D integration shall not be performed (§A1.5.3) |
-| Lesion contrast | **12.0 HU** (sinogram-domain only, no post-FBP hard-set) |
-| AUC tolerance | ±0.005 |
+| Framework | Vaishnav et al., *Medical Physics* 47(8), 2020 (FDA) |
+| Phantom | Numerical head phantom with iron implants and a rotatable lumpy inset ([Phantom Design](Phantom-Design)) |
+| Data | 2D, 512 × 512 pixels over 30 cm |
+| Acquisition | Fan beam, SID 541 mm, SDD 949 mm, 888 channels, 984 views, 120 kV polychromatic |
+| Observer | CHO, 10 dense difference-of-Gaussians channels, pooled covariance, no internal noise |
+| Figure of merit | ΔAUC∞: AUC extrapolated to unlimited training images (antler plot), MAR minus noMAR |
+| Images | 1000 training + 1000 test per class |
+| Test levels | Signal amplitude 1.020, 1.025, 1.030 at dose 1 × 10⁶ (the E691 materials) |
+| Controls | Vaishnav's two sinogram-inpainting methods: one improves detectability, one degrades it at dose 4 × 10⁶ |
 
----
+## Validation (pre-registered, five independent replicate datasets)
 
-## Reference Metrology Baseline (2026-04-07)
-
-| Parameter | Value |
+| Check | Result |
 |---|---|
-| `BASELINE_AUC_noMAR` | **0.8294**, CI [0.7612, 0.9025] |
-| Internal noise σ (normative default) | **15** |
-| Calibrated I₀ | 310,853 |
-| Background HU | 40.0 |
-| Metal HU | 3000.0 |
-| Noise σ (soft tissue) | 30 HU target |
+| Identical images give ΔAUC∞ = 0 | Pass (0.000) |
+| Lesion removed gives the observer's chance value (0.533) | Pass (0.534) |
+| Progressively harsher MAR lowers ΔAUC∞ | Pass (+0.24 → +0.19 → −0.12 → −0.13) |
+| Improving control above zero at each level | Pass (+0.215, +0.238, +0.254) |
+| Degrading control below zero | Pass (−0.061) |
+| Spread of ΔAUC∞ across independent datasets | SD 0.004 to 0.008 |
 
-The test suite in `tests/` checks the reference implementation against these constants. The single source of truth lives in `mar_ils_core/constants.py`.
+An attempt to reproduce the published detectability curves of Vaishnav et al. numerically matched the qualitative behaviour but not the size of the MAR benefit; it is recorded rather than tuned away.
+
+The earlier v7.0.0 design (torso ellipse, iron rod, 40 + 40 realizations, AUC_noMAR = 0.8294) is superseded. Its reference LI-MAR result (ΔAUC = −0.230) came from defects in the v7 generator and is withdrawn.
 
 ---
 
-## Technical Documentation
+## Pages
 
-* **[Technical Foundation](Technical-Foundation):** SKE/BKE detection task, 2D CHO implementation, Laguerre-Gauss channelization, and why the method uses a task-based metric.
-* **[Phantom Design](Phantom-Design):** fan-beam geometry, elliptical body, centered iron rod, single-slice lesion disc.
-* **[README](https://github.com/cdc15000/MAR-ILS-Dataset-Generator#readme):** setup, dataset generation, the reference LI-MAR and CHO scoring commands.
+* **[Technical Foundation](Technical-Foundation):** the detection task, the observer, AUC∞, validation, and why the method is task-based.
+* **[Phantom Design](Phantom-Design):** the Vaishnav phantom, acquisition physics and calibration.
+* **[README](https://github.com/cdc15000/MAR-ILS-Dataset-Generator#readme):** setup and commands.
 
 ---
 
@@ -48,20 +47,10 @@ The test suite in `tests/` checks the reference implementation against these con
 
 | Layer | Document | Role |
 |---|---|---|
-| 1 | IEC 60601-2-44 Ed. 4 §203.6.7.101 | MAR method available (.1), user info (.2), DICOM recording (.3) |
-| 2 | ASTM FXXXX (currently WKXXXXX Rev 05), bound to §203.6.7.101.1 by a post-publication Amendment proposed after ASTM FXXXX publishes | TYPE TEST: measures ΔAUC |
-| 3 | FDA guidance | Acceptance thresholds (non-degradation, superiority) |
-
-*See `docs_and_references/IEC_203_6_7_101_compliance_statement_proposal.md` in the main repo for the proposed Amendment.*
+| 1 | IEC 60601-2-44 Ed. 4 §203.6.7.101 | MAR method available (.1), user information (.2), DICOM recording (.3) |
+| 2 | ASTM FXXXX (currently WKXXXXX), proposed for reference in §203.6.7.101.1 by a post-publication Amendment | Type test: measures ΔAUC∞ |
+| 3 | FDA guidance | Acceptance thresholds |
 
 ---
 
-## Strategic Rationale
-
-1. **Accessibility:** fully digital workflow; no physical phantom shipping.
-2. **Determinism:** 64-bit floating-point CHO replaces subjective artifact-width measurements.
-3. **Regulatory readiness:** fan-beam geometry matches real clinical scanners; DICOM 2026b CP-2575 metadata exposed for automated compliance tooling.
-
----
-
-*For Task Group participation, open a GitHub **Issue** or contact the Technical Contact specified in the Work Item.*
+*For task group participation, open a GitHub **Issue** or contact the Technical Contact in the README.*

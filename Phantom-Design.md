@@ -1,88 +1,43 @@
-# Phantom Design: Canonical Test Configuration (v7.0.0 Fan-Beam)
+# Phantom Design (v9)
 
-The MAR-ILS Dataset Generator produces a standardized synthetic CT "test unit" designed to isolate MAR-algorithm performance under controlled conditions. All geometry is fixed so that interlaboratory variability reflects only the algorithm under test.
+The phantom follows Table II and Fig. 1 of Vaishnav et al. (2020). Where the paper is silent or inconsistent, the choice made is stated below.
 
-## 1. Volume & Acquisition Geometry
+## Geometry (cm, phantom centre at the origin)
 
-| Parameter | Value |
-|---|---|
-| Volume | 512 × 512 × 256 voxels, 0.5 mm isotropic |
-| Geometry | **Fan-beam** (equi-angular detector) |
-| SID (source → isocentre) | **570 mm** |
-| SDD (source → detector) | **1040 mm** |
-| Projections | **720 angles × 512 detectors**, full 360° |
-| Energy | 60 keV monochromatic |
-| Voxel size | 0.5 mm (0.05 cm) |
+| Element | Centre | Radius | Material |
+|---|---|---|---|
+| Skull | (0, 0) | 12 | Bone (outer ring) |
+| Brain | (0, 0) | 10 | Water |
+| Inset | (0, 0) | 5.9 | 1.05 × water, plus lumps; rotates |
+| Teeth (12) | (7 cos(nπ/11), 9 sin(nπ/11)) | 0.7 | Bone |
+| Fillings (6) | in teeth n = 1, 2, 3, 8, 9, 10 | 0.2 | Iron |
+| Cochlear implants | (±11, 0) | 0.6 | Iron, fixed |
+| Deep-brain implants | (±1, −5.1) | 0.3 | Iron, rotate with the inset |
+| Signal | (0, 0) | 0.5 | Amplitude × mean background under the disk |
 
-## 2. Phantom Components
+**Lumpy background:** 20 Gaussian lumps inside the inset, drawn once from a fixed seed (one physical inset). The printed width and amplitude laws are kept; the amplitude scale (s = 0.0588) is calibrated (below), because at the printed scale most of the inset would have negative attenuation.
 
-All objects are analytic; no voxelization artifacts propagate into the sinogram.
+**Randomness per image:** the inset (with its lumps and the two deep-brain implants) rotates to a random angle, and every image has its own photon and electronic noise.
 
-| Component | Specification |
-|---|---|
-| Body | Ellipse, semi-axes 85 × 60 mm (170 × 120 voxels), μ = 0.2059 cm⁻¹ (40 HU soft tissue) |
-| Metal rod | Centered at (256, 256), 10-voxel radius (5 mm radius), μ = 2.408 cm⁻¹ → 3000 HU hard-set |
-| Lesion | **Circular disc, slice 128 only**, 5-voxel radius (2.5 mm), center (281, 256) |
-| Lesion contrast | **12.0 HU** above tissue, encoded in sinogram domain via μ_lesion = μ_tissue × (1 + 0.012) |
+**Signal:** a disk that replaces the inset and lumps. Its amplitude is relative to the mean background under the disk, as the paper defines it.
 
-Background HU = 40.0, Metal HU = 3000.0, Air MU = 0.000196 cm⁻¹.
+## Acquisition and reconstruction
 
-## 3. Why a Single-Slice Disc, Not a Cylinder
+| Parameter | Value | Source |
+|---|---|---|
+| Geometry | Fan beam, SID 541 mm, SDD 949 mm, 888 channels at 1 mm, 984 views over 360° | Mehranian et al. 2013 (cited by Vaishnav) |
+| Spectrum | 120 kV, tungsten, 10° anode, 2.5 mm Al, SpekPy 2.0.13 | Mehranian et al. 2013 |
+| Attenuation | NIST data for water, cortical bone, iron | Vaishnav |
+| Dose | I₀ = 1 × 10⁶ counts per detector bin per view | Vaishnav's "1e6 a.u.", confirmed by calibration |
+| Scatter | Constant, 10⁻⁴ of the unattenuated flux, not corrected | De Man et al. 1999 |
+| Electronic noise | Gaussian, variance 160 counts² | La Rivière 2005 |
+| Projections | Analytic (disk chords, Gaussian line integrals) | Vaishnav |
+| Reconstruction | Fan-beam FBP, Ram-Lak, 512 × 512 over 30 cm | Vaishnav (field of view from Fig. 1) |
 
-Earlier research framework versions (v5.3, v6.0) used a full-extent cylindrical lesion for 3D CHO. v7.0.0 intentionally abandons that design:
+## Calibration
 
-### A. Strict SKE Integrity in the Slice That Matters
-The lesion exists in exactly one slice (128). No superior/inferior partial volume, no interpolation across slice boundaries, no residual signal bleeding into off-task slices. The CHO template and the SKE signal are identical in dimensionality (2D × 2D).
+The lump scale and the dose mapping were fitted, by a pre-registered procedure, to the paper's published FBP detectability values (three signal amplitudes at dose 10⁶ and three doses at amplitude 1.03). Result: lump scale 0.0588, and the paper's dose units equal counts per detector bin.
 
-### B. Sinogram-Domain Contrast, Not Pixel Replacement
-The lesion signal is encoded through the forward projection (natural reconstruction), **not** by hard-setting pixel values post-FBP. This ensures:
-* Partial-volume effects at the lesion boundary are realistic and consistent across MAR algorithms.
-* Metal-trace interpolation errors perturb the reconstructed lesion in the same way they would perturb a real clinical lesion.
-* Only one post-FBP override remains: the metal mask is hard-set to 3000 HU (§A1.3(d,f)).
+## Why this phantom
 
-### C. Statistical Power with Bounded Covariance
-With the CHO restricted to a single 121×121 ROI, N = 40 realizations per class is sufficient for a stable 10-channel Hotelling covariance estimate. Volumetric integration would require an order of magnitude more realizations to reach equivalent stability.
-
-## 4. Noise Model
-
-```
-I_meas = Poisson(I₀ · exp(−∫μ dl) + S) + N(0, σ_e²)
-```
-
-| Parameter | Value |
-|---|---|
-| Calibrated I₀ | 310,853 (targets σ = 30 HU in soft tissue) |
-| Scatter fraction S | 0.05 × I₀ |
-| Electronic σ_e | 5.0 counts |
-| Internal CHO noise σ (normative) | 15 |
-
-I₀ is determined once via a 3-FBP analytic calibration (noise-free full phantom, noise-free body-only, 5 Monte-Carlo draws at reference I₀_ref = 10⁵), then analytically scaled.
-
-## 5. Output Dataset Structure
-
-```
-<output_dir>/
-    sinograms/
-        LP/  realization_001.h5 ... realization_040.h5   ← lab deliverable (HDF5)
-        LA/  realization_001.h5 ... realization_040.h5
-    noMAR_recon/
-        LP/  realization_001/ ... realization_040/        ← 256 DICOMs each
-        LA/  realization_001/ ... realization_040/
-    checksums_sha256.txt
-    generator_provenance.json
-    MAR_ILS_Lab_Instructions.pdf
-```
-
-Each HDF5 sinogram contains `line_integrals` (float32, shape 256 × 720 × 512) plus fan-beam geometry and noise metadata as attributes.
-
-## 6. DICOM 2026b Compliance (CP-2575)
-
-Every DICOM slice written by the reference generator and by any lab-submitted MAR reconstruction **must** carry the Metal Artifact Reduction Macro (PS3.3 C.8.15.3.15):
-
-* `(0018,9390)` Metal Artifact Reduction Sequence (SQ, 1 item) → `(0018,9391)` Metal Artifact Reduction Applied (CS) = `"YES"` or `"NO"`.
-
-Reference generator: written automatically via `mar_ils_core/dicom_utils.py::add_mar_macro()`; no manual patching is required.
-
----
-
-*For the mathematical formulation of how this geometry drives observer performance, see the **[Technical Foundation](Technical-Foundation)**.*
+Earlier versions used a uniform torso with one centred rod. A flat background lets interpolation-based MAR look nearly perfect, and the task becomes too easy at large training sizes. The Vaishnav phantom adds a textured, rotating background and several metal objects of different sizes, as in the paper that defines the framework.

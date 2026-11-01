@@ -29,7 +29,7 @@ This wiki documents the reference implementation behind a proposed ASTM test met
 | Degrading control below zero | Pass (−0.061) |
 | Spread of ΔAUC∞ across independent datasets | SD 0.004 to 0.008 |
 
-An attempt to reproduce the published detectability curves of Vaishnav et al. numerically matched the qualitative behaviour but not the size of the MAR benefit; it is recorded rather than tuned away.
+An attempt to reproduce the published detectability curves of Vaishnav et al. numerically matched the qualitative behavior but not the size of the MAR benefit; it is recorded rather than tuned away.
 
 The earlier v7.0.0 design (torso ellipse, iron rod, 40 + 40 realizations, AUC_noMAR = 0.8294) is superseded. Its reference LI-MAR result (ΔAUC = −0.230) came from defects in the v7 generator and is withdrawn.
 

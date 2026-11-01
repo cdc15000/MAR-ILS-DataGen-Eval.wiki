@@ -2,9 +2,9 @@
 
 The phantom follows Table II and Fig. 1 of Vaishnav et al. (2020). Where the paper is silent or inconsistent, the choice made is stated below.
 
-## Geometry (cm, phantom centre at the origin)
+## Geometry (cm, phantom center at the origin)
 
-| Element | Centre | Radius | Material |
+| Element | Center | Radius | Material |
 |---|---|---|---|
 | Skull | (0, 0) | 12 | Bone (outer ring) |
 | Brain | (0, 0) | 10 | Water |
@@ -40,4 +40,4 @@ The lump scale and the dose mapping were fitted, by a pre-registered procedure, 
 
 ## Why this phantom
 
-Earlier versions used a uniform torso with one centred rod. A flat background lets interpolation-based MAR look nearly perfect, and the task becomes too easy at large training sizes. The Vaishnav phantom adds a textured, rotating background and several metal objects of different sizes, as in the paper that defines the framework.
+Earlier versions used a uniform torso with one centered rod. A flat background lets interpolation-based MAR look nearly perfect, and the task becomes too easy at large training sizes. The Vaishnav phantom adds a textured, rotating background and several metal objects of different sizes, as in the paper that defines the framework.

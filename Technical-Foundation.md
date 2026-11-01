@@ -9,13 +9,13 @@ The test method quantifies how a Metal Artifact Reduction (MAR) algorithm change
 A signal-known-exactly, background-known-statistically binary task.
 
 * **H₀:** lesion absent: textured background, metal artifacts, noise.
-* **H₁:** lesion present: a 10 mm disk at the phantom centre, plus the same.
+* **H₁:** lesion present: a 10 mm disk at the phantom center, plus the same.
 
 Each image is independent: its own inset angle and its own noise.
 
 ## 2. The observer
 
-The 121 × 121 pixel region at the phantom centre is reduced to **10 dense difference-of-Gaussians channels** (Abbey and Barrett 2001; σ₀ = 0.005 per pixel, α = 1.4, Q = 1.67). The Hotelling template is w = Σ⁻¹Δμ with Σ the pooled covariance of the two classes. No internal noise or regularization term is added (the σ = 15 term of earlier versions is removed). AUC = Φ(SNR/√2) from the test statistics t = wᵀv.
+The 121 × 121 pixel region at the phantom center is reduced to **10 dense difference-of-Gaussians channels** (Abbey and Barrett 2001; σ₀ = 0.005 per pixel, α = 1.4, Q = 1.67). The Hotelling template is w = Σ⁻¹Δμ with Σ the pooled covariance of the two classes. No internal noise or regularization term is added (the σ = 15 term of earlier versions is removed). AUC = Φ(SNR/√2) from the test statistics t = wᵀv.
 
 ## 3. AUC∞: removing the dependence on training size
 

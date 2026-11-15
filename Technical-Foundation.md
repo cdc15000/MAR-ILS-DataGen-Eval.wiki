@@ -23,6 +23,8 @@ A CHO trained on a finite number of images underestimates AUC on new images (hol
 
 Earlier versions reported hold-out AUC at a fixed N. A study in October 2026 showed that this value depends on N (for a degrading method the bias at N = 80 was −0.05 against N = 1000), which the antler-plot extrapolation removes.
 
+**Error and confidence interval:** the error ε of AUC∞ combines a bias term (half the gap between the two intercepts) and a variance term (the standard error of AUC∞ over 50 random draws of training images). For ΔAUC∞ the MAR and no-MAR series share the same draws, so ε is computed from the paired differences. The 95 % confidence interval used in the control checks is ΔAUC∞ ± 1.96 ε; because ε includes the bias term, the interval is approximate and conservative.
+
 **Estimator accuracy:** on synthetic data with known AUC, AUC∞ is within ±0.005 of the truth from AUC 0.55 to 0.95. At chance it reads 0.533, not 0.5, because the resubstitution arm does not shrink linearly in 1/N near chance; the null check uses that value. The test levels keep the noMAR AUC at or above 0.60.
 
 ## 4. Validation by known answers
@@ -34,7 +36,7 @@ All checks were pre-registered and run on five independent replicate datasets of
 * Increasingly aggressive sinogram-threshold inpainting lowers ΔAUC∞ step by step (+0.237, +0.193, −0.125, −0.127).
 * The image-segmentation inpainting control improves detectability at all three levels (+0.215, +0.238, +0.254); the sinogram-threshold control degrades it at dose 4 × 10⁶ (−0.061).
 * The conclusions hold with Abbey and Barrett's internal-noise model as well.
-* Spread across independent datasets: SD 0.004 to 0.008.
+* Spread across independent datasets: SD 0.004 to 0.008. A later pre-specified repeatability study on 30 independent datasets gave 0.0087 to 0.0119 at the three levels; that value is the basis of the temporary precision statement.
 
 A metal-free reconstruction (oracle) reaches AUC 1.000 at this dose, so the task is limited almost entirely by metal artifacts; the oracle is reported for information only.
 

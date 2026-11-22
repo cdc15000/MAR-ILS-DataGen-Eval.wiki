@@ -1,5 +1,3 @@
-# Phantom Design (v9)
-
 The phantom follows Table II and Fig. 1 of Vaishnav et al. (2020). Where the paper is silent or inconsistent, the choice made is stated below.
 
 ## Geometry (cm, phantom center at the origin)

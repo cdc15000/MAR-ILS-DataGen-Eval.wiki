@@ -1,5 +1,3 @@
-# Technical Foundation
-
 ## Overview
 
 The test method quantifies how a Metal Artifact Reduction (MAR) algorithm changes the detectability of a low-contrast lesion, using a channelized Hotelling observer (CHO). It follows the framework of Vaishnav et al. (Medical Physics, 47(8), 2020): the same phantom, task, observer and figure of merit.

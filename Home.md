@@ -9,7 +9,7 @@ This wiki documents the reference implementation behind a proposed ASTM test met
 | Attribute | Value |
 |---|---|
 | Framework | [Vaishnav et al., *Medical Physics* 47(8), 2020](https://doi.org/10.1002/mp.14231) (FDA researchers) |
-| Phantom | Numerical head phantom with iron implants and a rotatable lumpy inset ([Phantom Design](Phantom-Design)) |
+| Phantom | Numerical head phantom with iron implants and a rotatable lumpy inset ([Phantom Design (v9)](Phantom-Design-%28v9%29)) |
 | Data | 2D, 512 × 512 pixels over 30 cm |
 | Acquisition | Fan beam, SID 541 mm, SDD 949 mm, 888 channels, 984 views, 120 kV polychromatic |
 | Observer | CHO, 10 dense difference-of-Gaussians channels, pooled covariance, no internal noise |
@@ -46,7 +46,7 @@ The earlier v7.0.0 design (torso ellipse, iron rod, 40 + 40 realizations, AUC_no
 ## Pages
 
 * **[Technical Foundation](Technical-Foundation):** the detection task, the observer, AUC∞, validation, and why the method is task-based.
-* **[Phantom Design](Phantom-Design):** the Vaishnav phantom, acquisition physics and calibration.
+* **[Phantom Design (v9)](Phantom-Design-%28v9%29):** the Vaishnav phantom, acquisition physics and calibration.
 * **[README](https://github.com/cdc15000/MAR-ILS-DataGen-Eval#readme):** setup and commands.
 
 ---

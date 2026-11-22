@@ -23,7 +23,7 @@ A CHO trained on a finite number of images underestimates AUC on new images (hol
 
 Earlier versions reported hold-out AUC at a fixed N. A study in October 2026 showed that this value depends on N (for a degrading method the bias at N = 80 was −0.05 against N = 1000), which the antler-plot extrapolation removes.
 
-**Error and confidence interval:** the error ε of AUC∞ combines a bias term (half the gap between the two intercepts) and a variance term (the standard error of AUC∞ over 50 random draws of training images). For ΔAUC∞ the MAR and no-MAR series share the same draws, so ε is computed from the paired differences. The 95 % confidence interval used in the control checks is ΔAUC∞ ± 1.96 ε; because ε includes the bias term, the interval is approximate and conservative.
+**Error and confidence interval:** the error ε of AUC∞ combines a bias term (half the gap between the two intercepts) and a variance term (the standard error of AUC∞ over 50 random draws of training images). For ΔAUC∞ the MAR and no-MAR series share the same draws, so ε is computed from the paired differences. The 95% confidence interval used in the control checks is ΔAUC∞ ± 1.96 ε; because ε includes the bias term, the interval is approximate and conservative.
 
 **Estimator accuracy:** on synthetic data with known AUC, AUC∞ is within ±0.005 of the truth from AUC 0.55 to 0.95. At chance it reads 0.533, not 0.5, because the resubstitution arm does not shrink linearly in 1/N near chance; the null check uses that value. The test levels keep the noMAR AUC at or above 0.60.
 

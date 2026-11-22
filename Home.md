@@ -1,4 +1,4 @@
-# MAR ILS Dataset Generator: Project Home
+# MAR ILS Dataset Generation and Evaluation
 
 This wiki documents the reference implementation behind a proposed ASTM test method for **Metal Artifact Reduction (MAR)** in CT (**ASTM WK101378, Rev 06 draft**; the ASTM designation is assigned on approval), and the interlaboratory study (ILS) planned under ASTM E691. The method measures how a MAR algorithm changes the detectability of a low-contrast lesion near metal, using a channelized Hotelling observer (CHO). It relates to **IEC 60601-2-44 Ed. 4 §203.6.7.101** and records MAR status with **DICOM CP-2575**.
 
@@ -8,7 +8,7 @@ This wiki documents the reference implementation behind a proposed ASTM test met
 
 | Attribute | Value |
 |---|---|
-| Framework | Vaishnav et al., *Medical Physics* 47(8), 2020 (FDA) |
+| Framework | [Vaishnav et al., *Medical Physics* 47(8), 2020](https://doi.org/10.1002/mp.14231) (FDA researchers) |
 | Phantom | Numerical head phantom with iron implants and a rotatable lumpy inset ([Phantom Design](Phantom-Design)) |
 | Data | 2D, 512 × 512 pixels over 30 cm |
 | Acquisition | Fan beam, SID 541 mm, SDD 949 mm, 888 channels, 984 views, 120 kV polychromatic |
@@ -35,7 +35,7 @@ An attempt to reproduce the published detectability curves of Vaishnav et al. nu
 
 The study, registered with the ASTM Interlaboratory Study Program as ILS 2165 and run under ASTM E691, measures the precision of the method itself. Every laboratory runs the same supplied improving control, reference reconstruction and observer on three replicate datasets that no other laboratory receives, plus a shared null-check dataset; the three signal levels are the E691 materials. Variation from one dataset to another is part of the repeatability by design.
 
-The standard goes to its first ballot with a temporary single-operator repeatability statement, from 30 independent datasets (standard deviation of ΔAUC∞ 0.0087 to 0.0119 at the three levels), and the full study follows approval. A three-laboratory pilot, March to April 2027, verifies the procedure and software; its results are not used in the precision estimates. Task group F04.15.24 oversees the work.
+The plan is for the standard to go to its first ballot with a temporary single-operator repeatability statement, from 30 independent datasets (standard deviation of ΔAUC∞ 0.0087 to 0.0119 at the three levels), with the full study after approval. A three-laboratory pilot, March to April 2027, verifies the procedure and software; its results are not used in the precision estimates. Task group F04.15.24 oversees the work.
 
 ---
 
@@ -51,14 +51,4 @@ The earlier v7.0.0 design (torso ellipse, iron rod, 40 + 40 realizations, AUC_no
 
 ---
 
-## Regulatory Framework (Layered Approach)
-
-| Layer | Document | Role |
-|---|---|---|
-| 1 | IEC 60601-2-44 Ed. 4 §203.6.7.101 | MAR method available (.1), user information (.2), DICOM recording (.3) |
-| 2 | ASTM WK101378 (designation to be assigned), proposed for reference in §203.6.7.101.1 by a post-publication Amendment | Type test: measures ΔAUC∞ |
-| 3 | FDA guidance | Acceptance thresholds |
-
----
-
-*For task group participation, open a GitHub **Issue** or contact the Technical Contact in the README.*
+*For task group participation, open a GitHub **Issue** or contact the task group chair listed in the README.*

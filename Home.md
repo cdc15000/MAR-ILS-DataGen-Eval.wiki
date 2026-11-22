@@ -47,7 +47,7 @@ The earlier v7.0.0 design (torso ellipse, iron rod, 40 + 40 realizations, AUC_no
 
 * **[Technical Foundation](Technical-Foundation):** the detection task, the observer, AUC∞, validation, and why the method is task-based.
 * **[Phantom Design](Phantom-Design):** the Vaishnav phantom, acquisition physics and calibration.
-* **[README](https://github.com/cdc15000/MAR-ILS-DataGen#readme):** setup and commands.
+* **[README](https://github.com/cdc15000/MAR-ILS-DataGen-Eval#readme):** setup and commands.
 
 ---
 
